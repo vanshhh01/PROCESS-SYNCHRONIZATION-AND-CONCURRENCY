@@ -76,8 +76,13 @@ html, body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body.menu-open {
+  overflow: hidden;
 }
 
 code {
@@ -446,7 +451,8 @@ code {
   gap: 6px;
 }
 
-.lab-body {
+.lab-body,
+.study-card {
   padding: 18px;
 }
 
@@ -465,6 +471,7 @@ code {
   font-size: 0.82rem;
   font-weight: 500;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
@@ -533,9 +540,16 @@ code {
 /* Split Lab Layout */
 .lab-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+.lab-grid > *,
+.notes-grid > *,
+.proc-cards > *,
+.ipc-diagram > * {
+  min-width: 0;
 }
 
 .sim-stage {
@@ -543,6 +557,7 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 14px;
+  min-width: 0;
 }
 
 .sim-side {
@@ -663,7 +678,7 @@ code {
 
 .notes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -825,7 +840,7 @@ code {
 /* Process Cards */
 .proc-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -1143,20 +1158,44 @@ code {
   display: none;
 }
 
-@media (max-width: 920px) {
+/* Responsive Breakpoints */
+@media (min-width: 1440px) {
+  .main-content {
+    max-width: 1120px;
+    padding: 42px 56px 56px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    grid-template-columns: 240px 1fr;
+  }
+
+  .main-content {
+    padding: 28px 28px 40px;
+  }
+
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
   .app-shell {
     grid-template-columns: 1fr;
   }
 
   .mobile-topbar {
     display: flex;
+    padding-top: max(10px, env(safe-area-inset-top));
   }
 
   .sidebar {
     position: fixed;
     left: 0;
     top: 0;
-    width: 270px;
+    width: min(280px, 84vw);
+    height: 100dvh;
     transform: translateX(-105%);
     transition: transform 0.2s ease;
   }
@@ -1169,15 +1208,149 @@ code {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.45);
     z-index: 45;
   }
 
   .main-content {
-    padding: 20px 18px 34px;
+    padding: 22px 20px 36px;
   }
 
-  .lab-grid, .ipc-diagram, .barber-shop {
+  .ipc-diagram,
+  .barber-shop {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  html, body {
+    font-size: 14.5px;
+  }
+
+  .main-content {
+    padding: 16px 14px max(28px, env(safe-area-inset-bottom));
+  }
+
+  .topic-hero {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  .topic-title {
+    font-size: 1.38rem;
+  }
+
+  .lab-header {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lab-controls {
+    width: 100%;
+  }
+
+  .lab-controls .btn {
+    flex: 1 1 auto;
+  }
+
+  .lab-body,
+  .study-card {
+    padding: 13px;
+  }
+
+  .sim-stage {
+    padding: 11px;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cpu-lane {
     grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .proc-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    white-space: nowrap;
+    padding: 8px 12px;
+  }
+
+  .question-head {
+    align-items: flex-start;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .module-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .pager-prev {
+    order: 1;
+  }
+
+  .pager-next {
+    order: 2;
+  }
+
+  .pager-complete {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 400px) {
+  .stat-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lane-track {
+    height: 30px;
+  }
+
+  .slice-block {
+    font-size: 0.65rem;
+  }
+
+  .dining-svg {
+    max-width: 280px;
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .icon-btn,
+  .nav-item,
+  .quiz-option {
+    min-height: 38px;
+  }
+
+  .dp-node {
+    touch-action: manipulation;
   }
 }

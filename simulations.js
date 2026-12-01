@@ -1537,7 +1537,7 @@
       } else {
         const current = qMap[activeFilter];
         body.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
             <strong style="font-size:0.9rem;">${current.label}</strong>
             <button id="ex-reveal-all" class="btn btn-sm btn-outline">Toggle All Answers</button>
           </div>

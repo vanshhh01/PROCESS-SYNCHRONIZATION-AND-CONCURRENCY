@@ -132,7 +132,7 @@
     const hasExtra = mod.sections.length > 0 || mod.code || mod.pros.length > 0 || mod.quiz;
     if (hasExtra) {
       html += `
-        <section class="lab-card" style="padding:18px;">
+        <section class="lab-card study-card">
           <div class="tabs" id="study-tabs">
             <button class="tab-btn active" data-tab="notes">Notes &amp; Key Points</button>
             ${mod.code ? `<button class="tab-btn" data-tab="code">Pseudocode</button>` : ""}
@@ -295,11 +295,17 @@
   function openMobileMenu() {
     document.getElementById("sidebar").classList.add("open");
     document.getElementById("sidebar-backdrop").classList.add("open");
+    document.body.classList.add("menu-open");
+    const toggle = document.getElementById("menu-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", "true");
   }
 
   function closeMobileMenu() {
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("sidebar-backdrop").classList.remove("open");
+    document.body.classList.remove("menu-open");
+    const toggle = document.getElementById("menu-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
   }
 
   document.getElementById("theme-toggle").onclick = toggleTheme;
@@ -322,7 +328,11 @@
   };
 
   document.addEventListener("keydown", (e) => {
-    if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+    if (e.key === "Escape") {
+      closeMobileMenu();
+      return;
+    }
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
     const modules = getOrderedModules();
     const idx = modules.findIndex((m) => m.id === state.activeId);
     if (e.key === "ArrowRight" && idx < modules.length - 1) {
@@ -330,6 +340,10 @@
     } else if (e.key === "ArrowLeft" && idx > 0) {
       selectModule(modules[idx - 1].id);
     }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900) closeMobileMenu();
   });
 
   applyTheme();
