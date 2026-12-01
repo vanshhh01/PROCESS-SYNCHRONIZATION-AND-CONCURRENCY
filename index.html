@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS Unit 3 — Process Synchronization &amp; Concurrency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-topbar">
+      <button id="menu-toggle" class="icon-btn" aria-label="Toggle navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="brand-compact">OS Unit 3</div>
+      <button id="theme-toggle-mobile" class="icon-btn" aria-label="Toggle color theme">Theme</button>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-kicker">Operating Systems · Unit 3</div>
+          <h1>Synchronization</h1>
+        </div>
+        <button id="theme-toggle" class="icon-btn" title="Toggle light or dark mode" aria-label="Toggle color theme"></button>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-top">
+          <span class="progress-label">Progress</span>
+          <span class="progress-meta" id="mastery-count">0 / 13</span>
+        </div>
+        <div class="progress-track">
+          <div id="mastery-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-controls">
+        <button id="order-toggle" class="order-switch" title="Switch between recommended study order and syllabus order"></button>
+      </div>
+
+      <nav id="nav-list" class="nav-list" aria-label="Study Modules"></nav>
+
+      <div class="sidebar-footer">
+        <span class="shortcut-hint"><kbd>←</kbd> <kbd>→</kbd> navigate</span>
+        <button id="reset-progress-btn" class="text-btn">Reset</button>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <div id="module-container" class="module-container"></div>
+
+      <footer class="module-pager">
+        <button id="prev-module-btn" class="btn btn-secondary">Previous</button>
+        <button id="mark-mastered-btn" class="btn btn-outline">Mark complete</button>
+        <button id="next-module-btn" class="btn btn-primary">Next</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="simulations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
