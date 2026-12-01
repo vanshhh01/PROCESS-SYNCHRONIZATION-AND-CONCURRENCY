@@ -419,11 +419,11 @@
 
     const lines = [
       "Remainder Section (idle)",
-      "flag[i] = true;",
-      "turn = j;",
-      "while (flag[j] && turn == j);",
+      "flag[{i}] = true;",
+      "turn = {j};",
+      "while (flag[{j}] && turn == {j});",
       "/* CRITICAL SECTION */",
-      "flag[i] = false;"
+      "flag[{i}] = false;"
     ];
 
     host.innerHTML = `
@@ -490,7 +490,7 @@
         card.className = "proc-card " + (p === 4 ? "state-cs" : p === 3 ? "state-wait" : "");
         code.innerHTML = lines
           .map((ln, idx) => {
-            const text = ln.replaceAll("i", String(i)).replaceAll("j", String(j));
+            const text = ln.replaceAll("{i}", String(i)).replaceAll("{j}", String(j));
             const cls = idx === p ? (i === 0 ? "code-line active-line" : "code-line active-line-p1") : "code-line";
             return `<span class="${cls}">${text}</span>`;
           })
@@ -1234,16 +1234,16 @@
     function clickPhil(i) {
       if (deadlocked) return;
       const left = i;
-      const right = (i + 1) % 5;
+      const right = (i + 4) % 5;
       if (pState[i] === "Think" || pState[i] === "Hungry") {
         if (forkOwner[left] === null && forkOwner[right] === null) {
           forkOwner[left] = i;
           forkOwner[right] = i;
           pState[i] = "Eat";
-          addLog(logEl, `P${i} acquired F${left} and F${right} -> Eating.`, "success");
+          addLog(logEl, `P${i} acquired F${left} (left) and F${right} (right) -> Eating.`, "success");
         } else {
           pState[i] = "Hungry";
-          addLog(logEl, `P${i} waiting: adjacent fork unavailable.`, "warn");
+          addLog(logEl, `P${i} waiting: F${left} or F${right} unavailable.`, "warn");
         }
       } else {
         forkOwner[left] = null;
@@ -1289,7 +1289,7 @@
         const [a, b] = pairs[step % pairs.length];
         [a, b].forEach((p) => {
           forkOwner[p] = p;
-          forkOwner[(p + 1) % 5] = p;
+          forkOwner[(p + 4) % 5] = p;
           pState[p] = "Eat";
         });
         addLog(logEl, `Waiter grants both forks to P${a} and P${b}.`, "success");
@@ -1384,8 +1384,8 @@
       if (!barberBusy && waitingList.length === 0) {
         barberBusy = true;
         currentCust = c;
-        barberSem = 1;
-        addLog(logEl, `${c} arrived, called signal(customers) -> Woke sleeping barber.`, "success");
+        barberSem = 0;
+        addLog(logEl, `${c} arrived -> signal(customers) woke barber; barber signaled -> ${c} in chair.`, "success");
       } else if (waitingList.length < N) {
         waitingList.push(c);
         customersSem = waitingList.length;
@@ -1456,6 +1456,7 @@
               (tbl) => `
               <div>
                 <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:0.96rem;">${tbl.title}</h3>
+                <div class="table-scroll">
                 <table class="data-table">
                   <thead><tr><th style="width:50%">${tbl.left}</th><th style="width:50%">${tbl.right}</th></tr></thead>
                   <tbody>
@@ -1470,6 +1471,7 @@
                       .join("")}
                   </tbody>
                 </table>
+                </div>
               </div>`
             ).join("")}
           </div>
@@ -1523,12 +1525,14 @@
       const body = host.querySelector("#ex-body");
       if (activeFilter === "rev") {
         body.innerHTML = `
+          <div class="table-scroll">
           <table class="data-table">
             <thead><tr><th>Topic</th><th>Key Concept</th></tr></thead>
             <tbody>
               ${window.REVISION_SHEET.map((row) => `<tr><td><strong>${row[0]}</strong></td><td>${row[1]}</td></tr>`).join("")}
             </tbody>
           </table>
+          </div>
         `;
       } else {
         const current = qMap[activeFilter];

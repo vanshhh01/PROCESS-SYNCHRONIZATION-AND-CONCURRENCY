@@ -708,6 +708,17 @@ code {
 }
 
 /* Tables */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.table-scroll .data-table {
+  border: none;
+  border-radius: 0;
+}
+
 .data-table {
   width: 100%;
   border-collapse: collapse;
@@ -869,7 +880,8 @@ code {
 }
 
 .buffer-slot {
-  width: 66px;
+  min-width: 72px;
+  padding: 4px 8px;
   height: 56px;
   border-radius: var(--radius-sm);
   border: 1px dashed var(--border-strong);
@@ -1027,7 +1039,8 @@ code {
 }
 
 .chair-slot {
-  width: 58px;
+  min-width: 60px;
+  padding: 0 8px;
   height: 46px;
   border-radius: var(--radius-sm);
   border: 1px dashed var(--border-strong);

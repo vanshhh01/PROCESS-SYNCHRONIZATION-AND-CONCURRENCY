@@ -351,7 +351,7 @@ window.OS_MODULES = [
       q: "A counting semaphore is initialized to 4. After 6 wait() operations and 3 signal() operations, what is its value?",
       options: ["1", "2", "-1", "7"],
       answer: 0,
-      explain: "4 - 6 + 3 = 1. (Note: in blocking implementation negative values show waiting count, or 1 if 3 woke up and released)."
+      explain: "Each wait() decreases the semaphore by 1 and each signal() increases it by 1: 4 - 6 + 3 = 1."
     }
   },
   {

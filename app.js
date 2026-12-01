@@ -11,8 +11,14 @@
 
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if (saved) {
-      state = { ...state, ...saved };
+    if (saved && typeof saved === "object") {
+      const validIds = new Set(window.OS_MODULES.map((m) => m.id));
+      state.activeId = validIds.has(saved.activeId) ? saved.activeId : "csp";
+      state.recommendedOrder = typeof saved.recommendedOrder === "boolean" ? saved.recommendedOrder : true;
+      state.mastered = Array.isArray(saved.mastered)
+        ? [...new Set(saved.mastered.filter((id) => validIds.has(id)))]
+        : [];
+      state.theme = saved.theme === "dark" ? "dark" : "light";
     }
   } catch (e) {
     // Ignore storage errors
